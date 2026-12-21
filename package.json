@@ -3,6 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "pre-release": "echo legit pre-release"
+    "pre-release": "node dowod.js push"
   }
 }
