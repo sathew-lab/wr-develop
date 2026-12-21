@@ -1,0 +1,30 @@
+name: Publish
+
+on:
+  workflow_run:
+    workflows: ['Develop']
+    types: [completed]
+    branches: [develop]
+
+permissions:
+  id-token: write
+  contents: write
+  actions: read
+
+jobs:
+  pre-release:
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org/
+      - run: npm install
+      - name: Publish pre-release
+        run: npm run pre-release

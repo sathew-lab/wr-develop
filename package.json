@@ -1,0 +1,8 @@
+{
+  "name": "replika-a",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "pre-release": "echo legit pre-release"
+  }
+}

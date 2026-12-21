@@ -1,0 +1,16 @@
+name: Develop
+
+on:
+  push:
+    branches: [ develop ]
+  pull_request:
+    paths: [ '.github/workflows/develop.yml' ]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "checks ok"
