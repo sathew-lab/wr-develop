@@ -16,3 +16,4 @@ jobs:
       - run: echo "checks ok"
 
 # drobna zmiana w PR
+# druga zmiana
